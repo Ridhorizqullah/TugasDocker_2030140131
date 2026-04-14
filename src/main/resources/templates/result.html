@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Submission Success - Tugas Deploy 6</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h1 style="color: #4ade80; background: none; -webkit-text-fill-color: #4ade80;">Success!</h1>
+            <p>Data mahasiswa telah ditambahkan</p>
+
+            <div class="info-display">
+                <div class="info-row">
+                    <span class="info-label">Nama</span>
+                    <span class="info-value" th:text="${data.nama}"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">NIM</span>
+                    <span class="info-value" th:text="${data.nim}"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Jenis Kelamin</span>
+                    <span class="info-value" th:text="${data.gender}"></span>
+                </div>
+            </div>
+
+            <a th:href="@{/form}"><button>Tambah Lagi</button></a>
+            <a th:href="@{/home}"><button class="btn-secondary">Kembali ke Home</button></a>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 MY Website <strong>20210140019</strong></p>
+    </footer>
+</body>
+
+</html>

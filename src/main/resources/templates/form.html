@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Input Form - Tugas Deploy 6</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <h1>Form Input Mahasiswa</h1>
+            <p>Masukkan data mahasiswa baru</p>
+
+            <form th:action="@{/form}" th:object="${formData}" method="post">
+                <div class="form-group">
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" th:field="*{nama}" required placeholder="Nama Lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="nim">NIM</label>
+                    <input type="text" id="nim" th:field="*{nim}" required placeholder="20210140019">
+                </div>
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" th:field="*{gender}" value="Laki-laki" required>
+                            <span>Laki-laki</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" th:field="*{gender}" value="Perempuan">
+                            <span>Perempuan</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit">Submit</button>
+            </form>
+            <a th:href="@{/home}"><button class="btn-secondary">Kembali ke Home</button></a>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 MY Website <strong>20210140019</strong></p>
+    </footer>
+</body>
+
+</html>

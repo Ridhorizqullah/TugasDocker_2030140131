@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Tugas Deploy 6</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-card max-w-wide">
+            <h1>MY Website 20210140019</h1>
+            <p>Selamat datang di portal!</p>
+
+            <a th:href="@{/form}"><button style="width: auto; padding-inline: 2rem;">+ Input Data Mahasiswa</button></a>
+
+            <div class="table-container">
+                <h3>Data Mahasiswa</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>NIM</th>
+                            <th>Jenis Kelamin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="student, iterStat : ${studentList}">
+                            <td th:text="${iterStat.count}"></td>
+                            <td th:text="${student.nama}"></td>
+                            <td th:text="${student.nim}"></td>
+                            <td th:text="${student.gender}"></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(studentList)}">
+                            <td colspan="4" style="text-align: center;">Belum ada data.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <a th:href="@{/logout}"><button class="btn-secondary" style="width: auto;">Logout</button></a>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026 MY Website <strong>20210140019</strong></p>
+    </footer>
+</body>
+
+</html>
